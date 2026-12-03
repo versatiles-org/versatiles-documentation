@@ -19,4 +19,3 @@ Reference material and specifications for the VersaTiles ecosystem. Where **Basi
 ## Ecosystem
 
 - [**Tools**](tools.md) — Web tools and libraries built around VersaTiles.
-- [**Repository dependencies**](https://versatiles.org/dependency-graph/) — How the repositories of the project build on each other, and where each link is declared.
