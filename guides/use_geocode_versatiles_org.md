@@ -137,4 +137,4 @@ docker run -d -p 2322:2322 -v /path/to/index:/photon/data \
 
 Then use `http://localhost:2322/api?q=…` in place of `https://geocode.versatiles.org/api?q=…`.
 
-For production, the [photon-stack](https://github.com/versatiles-org/photon-stack) repository has the complete setup of geocode.versatiles.org: Docker Compose with nginx for TLS, caching and rate limiting, certificate renewal, index updates, and what matters for performance with an index larger than the server's RAM.
+The image comes from the [photon-stack](https://github.com/versatiles-org/photon-stack) repository, which geocode.versatiles.org runs too. Its README explains how to get a planet index, what to put in front of Photon in production (TLS, a response cache and a rate limit), and what matters for performance with an index larger than the server's RAM.
