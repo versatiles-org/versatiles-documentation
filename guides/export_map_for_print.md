@@ -2,7 +2,7 @@
 
 A map in the browser is drawn by MapLibre GL JS on the GPU, and a screenshot of it is only as sharp as the screen. For a poster, a report or a design tool you need a file of its own: an SVG that stays sharp at any size, a PNG at the resolution of your printer, or a PDF.
 
-The [VersaTiles renderer](https://github.com/versatiles-org/versatiles-svg-renderer) draws a MapLibre style to such a file, without a browser and without a GPU. It reads the same tiles and styles as your web map, including all [VersaTiles styles](https://tiles.versatiles.org/assets/styles/). It also works on a server: to draw map images on demand, for example a preview image of a location for social media.
+The [VersaTiles renderer](https://github.com/versatiles-org/versatiles-svg-renderer) draws a MapLibre style to such a file, without a browser and without a GPU. It reads the same tiles and styles as your web map, including all [VersaTiles styles](https://github.com/versatiles-org/versatiles-style). It also works on a server: to draw map images on demand, for example a preview image of a location for social media.
 
 > [!WARNING]
 > The renderer is still experimental. It does not support every feature of MapLibre GL JS, and in some cases its maps differ from what MapLibre GL JS draws. Check the result before you print it. [What the renderer does not draw](#what-the-renderer-does-not-draw) lists the known gaps.
