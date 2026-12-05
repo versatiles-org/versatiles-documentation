@@ -32,3 +32,5 @@ Now select the new connection `VersaTiles` from the `Connection` dropdown.
 Click on the `Add` button at the bottom right of the window.
 
 After adding the Vector Tile Layer, click `Close` to exit the `Data Source Manager - Vector Tiles` window.
+
+To export a map in the VersaTiles styles as SVG, PNG or PDF instead, see [Export a map for print](export_map_for_print.md).

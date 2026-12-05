@@ -165,6 +165,10 @@ export default defineConfig({
 						],
 					},
 					{
+						text: 'Print and Export',
+						items: [{ text: 'Export a Map for Print', link: '/guides/export_map_for_print' }],
+					},
+					{
 						text: 'Other Clients',
 						items: [
 							{ text: 'Use VersaTiles in QGIS', link: '/guides/use_versatiles_in_qgis' },

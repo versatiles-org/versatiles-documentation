@@ -39,7 +39,7 @@ The VersaTiles ecosystem consists of several components, each playing a role in 
 - **[VersaTiles Style](https://github.com/versatiles-org/versatiles-style)**: Generate [map styles](https://maplibre.org/maplibre-style-spec/) and sprites.
 - **[VersaTiles Fonts](https://github.com/versatiles-org/versatiles-fonts)**: Generate font glyphs for map use.
 - **[VersaTiles Glyphs](https://github.com/versatiles-org/versatiles-glyphs-rs)**: Generate signed distance field glyphs for map use.
-- **[VersaTiles Renderer](https://github.com/versatiles-org/versatiles-svg-renderer)**: Render a map view as image (WIP).
+- **[VersaTiles Renderer](https://github.com/versatiles-org/versatiles-svg-renderer)**: Render a map view as SVG or PNG, without a browser, e.g. [for print](guides/export_map_for_print.md) (experimental).
 
 ### Integrations
 
@@ -76,6 +76,7 @@ The VersaTiles ecosystem consists of several components, each playing a role in 
 
 - [Use VersaTiles in **Android and iOS** apps](guides/what_about_mobile.md)
 - [Use VersaTiles in **QGIS**](guides/use_versatiles_in_qgis.md)
+- [Export a map for **print**](guides/export_map_for_print.md) as SVG, PNG or PDF
 - Add [**hillshading and 3D terrain**](guides/hillshade_and_terrain.md) to your map
 
 <!-- - *How to add maps into your mobile app with maximum privacy, e.g. by including a server into your app?* -->
