@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import { defineConfig } from 'vitepress';
 import GithubSlugger from 'github-slugger';
 import taskLists from 'markdown-it-task-lists';
+import { imageSizePlugin } from './image-size';
 
 const SITE_URL = 'https://docs.versatiles.org';
 const SITE_TITLE = 'VersaTiles';
@@ -272,6 +273,7 @@ export default defineConfig({
 		},
 		config: (md) => {
 			md.use(taskLists);
+			md.use(imageSizePlugin);
 		},
 	},
 });
