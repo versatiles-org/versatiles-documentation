@@ -13,7 +13,8 @@
   "scripts": {
     "build": "vitepress build .",
     "sync:spec": "tsx scripts/sync-spec.ts",
-    "check": "npm run format && npm run lint && npm run lint:types && npm run sync:spec -- --check && npm run build",
+    "images:resize": "tsx scripts/resize-images.ts",
+    "check": "npm run format && npm run lint && npm run lint:types && npm run sync:spec -- --check && npm run images:resize -- --check && npm run build",
     "dev": "vitepress dev .",
     "format": "prettier --log-level warn --write .",
     "format:check": "prettier --log-level warn --check .",
@@ -41,6 +42,7 @@
     "markdown-it-task-lists": "^2.1.1",
     "npm-check-updates": "^23.1.1",
     "prettier": "^3.10.1",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
