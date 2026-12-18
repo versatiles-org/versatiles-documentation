@@ -19,6 +19,7 @@ The VersaTiles ecosystem consists of several components, each playing a role in 
 
 - **[Generate Tiles](https://docs.versatiles.org/guides/generate_tiles_from_osm)**: Converts [OpenStreetMap](https://www.openstreetmap.org/) data into vector tiles using **Planetiler** and the **Shortbread schema**.
 - **[VersaTiles CLI](https://github.com/versatiles-org/versatiles-rs)**: A toolbox for converting, checking and serving map tiles in various formats.
+- **[VPL reference](https://versatiles.org/versatiles-rs/vpl/)**: The VersaTiles Pipeline Language and all its operations, for processing tiles while converting or serving them.
 
 ### Tile storage & distribution
 

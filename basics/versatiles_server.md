@@ -118,7 +118,7 @@ extra_response_headers: # added to every response, including errors
 
 How long browsers may keep tiles and static files is explained on the [Caching](caching.md) page. Don't set `Cache-Control` in `extra_response_headers`: it would also apply to errors and replace the headers the server picks for each file.
 
-Every section and field is optional; omitted fields fall back to their defaults. A tile source can also point to a `.vpl` pipeline file — see `versatiles help pipeline`.
+Every section and field is optional; omitted fields fall back to their defaults. A tile source can also point to a `.vpl` pipeline file — see the [VPL reference](https://versatiles.org/versatiles-rs/vpl/) or `versatiles help pipeline`.
 
 When a directory is served as static content, symlinks that lead out of that directory are not followed. Set `server.follow_symlinks: true` if the files they point to should be served as well.
 

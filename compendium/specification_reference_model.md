@@ -211,7 +211,7 @@ Future improvements will focus on:
 - [x] Full `config.yaml` support
 - [x] Generation of tile size statistics
 - [x] Vector tile content debugging
-- [x] Implement a tile processing pipeline (alpha version already released. Run `versatiles help pipeline`)
+- [x] Implement a tile processing pipeline (alpha version already released, see the [VPL reference](https://versatiles.org/versatiles-rs/vpl/) or run `versatiles help pipeline`)
 - [x] Develop an "overlay" command to overlay image tiles
 - [ ] Improve the "overlay" command by implementing a [multi-scale approach](https://en.wikipedia.org/wiki/Multi-scale_approaches) to seamlessly overlay image tiles (see also [gradient-domain image processing](https://en.wikipedia.org/wiki/Gradient-domain_image_processing))
 
