@@ -162,20 +162,19 @@ The full ESA WorldCover → `kind` mapping, how to draw it in a style of your ow
 
 A set of vector tiles based on [Bathymetry Shapefiles from OpenDEM](https://www.opendem.info/download_bathymetry.html).
 
-- [Download `bathymetry-vector.versatiles`](https://download.versatiles.org/bathymetry-vector/bathymetry-vector.versatiles) (0.7 GB, alpha)
+- [Download `bathymetry-vector.versatiles`](https://download.versatiles.org/bathymetry-vector/bathymetry-vector.versatiles) (0.6 GB, alpha)
 - [Repository](https://github.com/versatiles-org/opendem-gebco-bathymetry)
 
 ### Style
 
-There is one layer called `bathymetry` with a numeric property `mindepth`. Its values are **negative metres below sea level** (`0` being the coastline contour), and the steps get finer with each zoom tier:
+There is one layer called `bathymetry` with a numeric property `min_depth`. It is the shallow edge of a depth range, in **positive metres below sea level**. The deep edge is the next value in this list:
 
-| Zoom | `mindepth` values                                                                                                                                                                  |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0–5  | 0, -100, -500, -1000, -2000, -4000, -6000, -8000                                                                                                                                   |
-| 6–9  | 0, -50, -100, -500, -1000, -1500, -2000, -3000, -4000, -5000, -6000, -7000, -8000, -9000                                                                                           |
-| 10   | -25, -50, -100, -200, -250, -500, -750, -1000, -1250, -1500, -1750, -2000, -2500, -3000, -3500, -4000, -4500, -5000, -5500, -6000, -6500, -7000, -7500, -8000, -8500, -9000, -9500 |
+25, 50, 100, 200, 500, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000
 
-The deepest steps only occur where such depths actually exist, so most tiles carry a subset of these values.
+For example, `min_depth: 3000` covers depths from 3000 to 4000 m. All zoom levels use the same ranges, so the colour of a place doesn't change when zooming. There are no polygons for depths of less than 25 m.
+
+> [!NOTE]
+> Until December 2026 the property was called `mindepth`, had negative values, and used different ranges depending on the zoom level. Styles that use it have to be changed to `min_depth` and the values above.
 
 #### Example
 
@@ -186,16 +185,16 @@ The deepest steps only occur where such depths actually exist, so most tiles car
     "bathymetry-gebco-opendem": {
       "tilejson": "3.0.0",
       "name": "OpenDEM GEBCO Bathymetry",
-      "description": "Bathymetry Vectors based on GEBCO 2021 derived contour polys provided by OpenDEM",
+      "description": "Bathymetry depth vector layers, created by OpenDEM <https://opendem.info/> using Data from GEBCO 2021 Grid <https://www.gebco.net/data_and_products/gridded_bathymetry_data/> and Natural Earth <https://www.naturalearthdata.com/>",
       "attribution": "Derived product from the <a href=\"https://www.gebco.net/data_and_products/historical_data_sets/#gebco_2021\">GEBCO 2021 Grid</a>, made with <a href=\"https://www.naturalearthdata.com/\">NaturalEarth</a> by <a href=\"https://opendem.info\">OpenDEM</a>",
       "tiles": ["https://tiles.versatiles.org/tiles/bathymetry-vector/{z}/{x}/{y}"],
       "type": "vector",
       "scheme": "xyz",
       "format": "pbf",
-      "bounds": [ -180, -81.2550323, 180, 85.0511288 ],
+      "bounds": [ -180, -81.23926, 180, 85.051129 ],
       "minzoom": 0,
       "maxzoom": 10,
-      "vector_layers":[{ "id": "bathymetry", "fields": { "mindepth": "Number" }, "minzoom": 0 ,"maxzoom": 10 }]
+      "vector_layers":[{ "id": "bathymetry", "fields": { "min_depth": "Number" }, "minzoom": 0 ,"maxzoom": 10 }]
     }
   },
   "layers": [
@@ -210,35 +209,23 @@ The deepest steps only occur where such depths actually exist, so most tiles car
       "paint": {
         "fill-opacity": 1,
         "fill-antialias": false,
-        "fill-color": ["case",
-          ["==", ["get", "mindepth"], -25], "#0084bd",
-          ["==", ["get", "mindepth"], -50], "#0181ba",
-          ["==", ["get", "mindepth"], -100], "#017fb6",
-          ["==", ["get", "mindepth"], -200], "#027cb3",
-          ["==", ["get", "mindepth"], -250], "#0279af",
-          ["==", ["get", "mindepth"], -500], "#0276ac",
-          ["==", ["get", "mindepth"], -750], "#0374a8",
-          ["==", ["get", "mindepth"], -1000], "#0371a5",
-          ["==", ["get", "mindepth"], -1250], "#036ea1",
-          ["==", ["get", "mindepth"], -1500], "#036c9e",
-          ["==", ["get", "mindepth"], -1750], "#03699b",
-          ["==", ["get", "mindepth"], -2000], "#036797",
-          ["==", ["get", "mindepth"], -2500], "#036494",
-          ["==", ["get", "mindepth"], -3000], "#036191",
-          ["==", ["get", "mindepth"], -3500], "#035f8d",
-          ["==", ["get", "mindepth"], -4000], "#035c8a",
-          ["==", ["get", "mindepth"], -4500], "#035a87",
-          ["==", ["get", "mindepth"], -5000], "#025783",
-          ["==", ["get", "mindepth"], -5500], "#025580",
-          ["==", ["get", "mindepth"], -6000], "#02527d",
-          ["==", ["get", "mindepth"], -6500], "#025079",
-          ["==", ["get", "mindepth"], -7000], "#014d76",
-          ["==", ["get", "mindepth"], -7500], "#014b73",
-          ["==", ["get", "mindepth"], -8000], "#014870",
-          ["==", ["get", "mindepth"], -8500], "#01466c",
-          ["==", ["get", "mindepth"], -9000], "#004369",
-          ["==", ["get", "mindepth"], -9500], "#004166",
-          "#0097d6"
+        "fill-color": ["step", ["get", "min_depth"],
+          "#0097d6",
+          25, "#0084bd",
+          50, "#0181ba",
+          100, "#017fb6",
+          200, "#027cb3",
+          500, "#0276ac",
+          1000, "#0371a5",
+          1500, "#036c9e",
+          2000, "#036797",
+          3000, "#036191",
+          4000, "#035c8a",
+          5000, "#025783",
+          6000, "#02527d",
+          7000, "#014d76",
+          8000, "#014870",
+          9000, "#004369"
         ]
       }
     }
