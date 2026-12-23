@@ -5,7 +5,7 @@ Web tools and libraries built around the VersaTiles ecosystem.
 ## Available
 
 - **[Playground](https://versatiles.org/playground/)**: Live preview of all built-in map styles — switch themes, compare styles, and explore the default tile data without any setup.
-- **[Map Editor](https://versatiles.org/versatiles-map-editor/)**: Draw and style markers, lines, circles and polygons on a vector map, then share the result through a self-contained URL — useful for locator maps, area maps and point maps in stories. Embeddable in other pages ([repository](https://github.com/versatiles-org/versatiles-map-editor)).
+- **[Map Editor](https://tiles.versatiles.org/editor/)**: Draw and style markers, lines, circles and polygons on a vector map, then share the result through a self-contained URL — useful for locator maps, area maps and point maps in stories. Embeddable in other pages ([repository](https://github.com/versatiles-org/versatiles-map-editor)).
 - **[GeoJSON BBOX Tool](https://versatiles.org/tools/bounding_box)**: Select a bounding box on a map and export the coordinates in various formats.
 - **[Server Installer](https://versatiles.org/tools/setup_server)**: Generates customised shell commands for setting up a map server on Linux, macOS, Raspberry Pi, Windows and more.
 - **[Style-Maker](https://github.com/versatiles-org/maplibre-versatiles-styler)**: A MapLibre plugin for customising map styles — colours, fonts and language settings.
