@@ -224,5 +224,5 @@ This file contains an array of all available `{tileset_id}`. For each `{tileset_
 **Example:**
 
 ```json
-["bathymetry-vectors", "elevation", "hillshade-vectors", "osm", "satellite"]
+["bathymetry-vector", "elevation-raster", "hillshade-vector", "osm-vector", "satellite-raster"]
 ```

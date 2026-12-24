@@ -170,6 +170,7 @@ Because of the burned-in land use, the tileset is licensed under the [ODbL](http
 ## References
 
 - VersaTiles generator: [landcover-vectors](https://github.com/versatiles-org/landcover-vectors) ([what's in the tiles](https://github.com/versatiles-org/landcover-vectors#whats-in-the-tiles) · [using it with OSM](https://github.com/versatiles-org/landcover-vectors#using-it-with-osm) · [how it works](https://github.com/versatiles-org/landcover-vectors#how-it-works))
+- Naming and detection rules, also for a merged layer: [Feature tilesets](specification_feature_tilesets.md)
 - Related: [Shortbread schema extensions](specification_shortbread_extensions.md) (attribute extensions in the OSM tileset)
 - Source data: [ESA WorldCover](https://esa-worldcover.org/) · [data access & legend](https://esa-worldcover.org/en/data-access)
 - Shortbread schema: [shortbread-tiles.org](https://shortbread-tiles.org/) · scope decision [shortbread-docs #144](https://github.com/shortbread-tiles/shortbread-docs/issues/144)

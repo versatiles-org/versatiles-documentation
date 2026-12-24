@@ -44,13 +44,14 @@ This extension defines **four optional metadata fields** for the [TileJSON 3.0 s
 
 ### Vector values
 
-| Value                      | Vector tiles follow…                                                                                                                                              |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `openmaptiles`             | The [OpenMapTiles schema](https://openmaptiles.org/schema/)                                                                                                       |
-| `shortbread@1.0`           | The [Shortbread 1.0 schema](https://shortbread-tiles.org/schema/1.0/)                                                                                             |
-| `shortbread@1.1`           | The [Shortbread 1.1 schema](https://shortbread-tiles.org/schema/1.1/)                                                                                             |
-| `versatiles/landcover@1.0` | One layer, `landcover`, with one attribute, `kind`, as described in [What's in the tiles](https://github.com/versatiles-org/landcover-vectors#whats-in-the-tiles) |
-| `other`                    | An unspecified or unrecognised schema                                                                                                                             |
+| Value                          | Vector tiles follow…                                                                                                                                              |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openmaptiles`                 | The [OpenMapTiles schema](https://openmaptiles.org/schema/)                                                                                                       |
+| `shortbread@1.0`               | The [Shortbread 1.0 schema](https://shortbread-tiles.org/schema/1.0/)                                                                                             |
+| `shortbread@1.1`               | The [Shortbread 1.1 schema](https://shortbread-tiles.org/schema/1.1/)                                                                                             |
+| `versatiles/landcover@1.0`     | One layer, `landcover`, with one attribute, `kind`, as described in [What's in the tiles](https://github.com/versatiles-org/landcover-vectors#whats-in-the-tiles) |
+| `versatiles/<layer>@<version>` | One layer of a [feature tileset](specification_feature_tilesets.md#registry), e.g. `versatiles/contours@1.0`                                                      |
+| `other`                        | An unspecified or unrecognised schema                                                                                                                             |
 
 > [!NOTE]  
 > **Versioning recommendation:** If a schema has formal versions, append them after `@`, e.g., `shortbread@1.0`.

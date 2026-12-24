@@ -203,6 +203,10 @@ export default defineConfig({
 								link: '/compendium/specification_extended_tilejson',
 							},
 							{
+								text: 'Feature Tilesets',
+								link: '/compendium/specification_feature_tilesets',
+							},
+							{
 								text: 'Shortbread Extensions',
 								link: '/compendium/specification_shortbread_extensions',
 							},
