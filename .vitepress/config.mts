@@ -152,7 +152,10 @@ export default defineConfig({
 					{
 						text: 'Map Styles',
 						items: [
-							{ text: 'Hillshading and 3D Terrain', link: '/guides/hillshade_and_terrain' },
+							{
+								text: 'Hillshading, Terrain and Contours',
+								link: '/guides/hillshade_and_terrain',
+							},
 						],
 					},
 					{

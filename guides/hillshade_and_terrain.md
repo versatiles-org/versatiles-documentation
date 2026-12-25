@@ -1,6 +1,6 @@
-# How to add hillshading and 3D terrain
+# How to add hillshading, 3D terrain and contour lines
 
-Relief makes a map much easier to read: hillshading shades the slopes, so mountains and valleys stand out, and 3D terrain lifts the map surface so it can be viewed at an angle. VersaTiles offers two tilesets for this:
+Relief makes a map much easier to read: hillshading shades the slopes, so mountains and valleys stand out, 3D terrain lifts the map surface so it can be viewed at an angle, and contour lines show the actual heights. VersaTiles offers two tilesets for hillshading and terrain:
 
 | Tileset                                      | Type                             | Hillshading                                                   | 3D terrain | Hosted as          |
 | -------------------------------------------- | -------------------------------- | ------------------------------------------------------------- | ---------- | ------------------ |
@@ -8,6 +8,8 @@ Relief makes a map much easier to read: hillshading shades the slopes, so mounta
 | [Hillshade](../basics/tilesets.md#hillshade) | vector polygons                  | computed in advance, drawn as ordinary fill layers            | no         | `hillshade-vector` |
 
 For most maps, use **Elevation**: one source gives you both hillshading and 3D terrain. The vector [Hillshade](#vector-hillshading) tileset is the alternative for renderers that cannot handle `raster-dem` sources.
+
+[Contour lines](#contour-lines) are a third tileset, `contour-vector`, which you can combine with either of them.
 
 ## With @versatiles/style
 
@@ -127,6 +129,93 @@ The [Hillshade](../basics/tilesets.md#hillshade) tileset contains the shading as
 
 The trade-offs: there is no 3D terrain, the light direction is fixed, and the shading gets coarse above zoom level 12, the highest zoom level of the tileset. @versatiles/style does not generate these layers, so add the source and layers yourself — the [Hillshade section](../basics/tilesets.md#hillshade) of the tilesets overview has a complete example. As with the raster hillshade, insert the layers below roads and labels, for example with `beforeId` as shown above.
 
+## Contour lines
+
+The [Contour lines](../basics/tilesets.md#contour-lines) tileset has lines at fixed heights, with the height as an attribute, so a map can label them. They work with or without hillshading and terrain.
+
+Add this inside the `load` handler [above](#adding-it-to-an-existing-style), after `beforeId`:
+
+```js
+map.addSource('contours', {
+  type: 'vector',
+  tiles: ['https://tiles.versatiles.org/tiles/contour-vector/{z}/{x}/{y}'],
+  minzoom: 4,
+  maxzoom: 13,
+  attribution: '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>',
+});
+
+// The lines go below roads and labels, like the hillshade …
+map.addLayer(
+  {
+    id: 'contour-lines',
+    type: 'line',
+    source: 'contours',
+    'source-layer': 'contours',
+    paint: {
+      'line-color': '#7a4b20',
+      'line-opacity': ['case', ['>=', ['get', 'level'], 1], 0.6, 0.35],
+      'line-width': ['case', ['>=', ['get', 'level'], 1], 1.1, 0.6],
+    },
+  },
+  beforeId,
+);
+
+// … and the heights on top.
+map.addLayer({
+  id: 'contour-labels',
+  type: 'symbol',
+  source: 'contours',
+  'source-layer': 'contours',
+  filter: ['>=', ['get', 'level'], 1],
+  layout: {
+    'symbol-placement': 'line',
+    'symbol-spacing': ['step', ['zoom'], 100, 13, 250],
+    'text-field': ['concat', ['to-string', ['get', 'ele']], ' m'],
+    'text-font': ['noto_sans_regular'],
+    'text-max-angle': 70,
+    'text-padding': 20,
+    'text-pitch-alignment': 'viewport',
+    'text-size': 11,
+  },
+  paint: { 'text-color': '#7a4b20', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 },
+});
+```
+
+What matters in practice:
+
+- **Label only the major lines.** The filter on `level` does that. With heights on every line, steep slopes fill up with numbers.
+- **Set `symbol-spacing` and `text-max-angle`.** Contour lines are jagged, and MapLibre leaves out a label where its line bends too much. With the defaults, about half of the labels go missing.
+- **Set `text-pitch-alignment` to `viewport`**, so the heights stay readable on a tilted map.
+- **Keep the lines thin and translucent**, so they don't compete with roads and paths.
+- **The font has to be one your style's `glyphs` offer.** `noto_sans_regular` is available on tiles.versatiles.org.
+
+### Making your own
+
+The hosted tileset uses the same heights everywhere, which are chosen for mountains: at zoom level 13 there is a line every 50 m, too few for flat land. With [VersaTiles](install_versatiles.md) 5.18 or newer, you can compute contour lines with your own intervals from any container with elevation tiles. Download the elevation data for your region first, as shown under [Self-hosting](#self-hosting), and write a [VPL pipeline](https://versatiles.org/versatiles-rs/vpl/) into a file `contours.vpl`:
+
+```vpl
+from_container filename="elevation-raster.versatiles"
+  | dem_overscale level_max=14
+  | dem_contour intervals="10:100/500,12:50/250,14:10/50"
+```
+
+- [`dem_contour`](https://versatiles.org/versatiles-rs/vpl/dem_contour.html) draws the lines. `intervals` is a list of `zoom:minor/major`: here, zoom levels 10 and 11 have a line every 100 m and a major one every 500 m, and so on. Each entry applies until the next one, and there are no tiles below the first. With `unit=feet`, the intervals and heights are in feet.
+- [`dem_overscale`](https://versatiles.org/versatiles-rs/vpl/dem_overscale.html) continues the elevation tiles beyond their last zoom level, 12 for ours, so that higher zoom levels get their finer intervals. It adds no detail to the terrain itself.
+
+You can serve the pipeline directly. Each tile is then computed when it is requested, which is handy for trying out intervals:
+
+```bash
+versatiles serve "[contours]contours.vpl"
+```
+
+Or convert it into a container that needs no computing later:
+
+```bash
+versatiles convert contours.vpl contour-vector.versatiles
+```
+
+The layer and its attributes have the same names as in the hosted tileset, so the style example above works for both.
+
 ## Self-hosting
 
 The examples above use tiles.versatiles.org, our demo server without uptime guarantees ([what to expect](use_tiles_versatiles_org.md#what-to-expect)). To serve the elevation data yourself, download [`elevation-raster.versatiles`](https://download.versatiles.org/elevation-raster/elevation-raster.versatiles) (356 GB) or only the region you need, see [Partial download](download_tiles.md#partial-download):
@@ -147,4 +236,4 @@ If your page is served from the same server, leave out `urls.base`; otherwise se
 
 ## Attribution
 
-The elevation data requires the attribution [© Mapterhorn](https://mapterhorn.com/attribution). @versatiles/style with `inlineSources` takes it from the TileJSON, and the manual example above sets it on the source, so MapLibre shows it automatically. The vector Hillshade tileset needs the [Mapzen Terrain Tiles attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) instead. The [tilesets overview](../basics/tilesets.md) lists the licence and attribution of each tileset.
+The elevation data and the contour lines require the attribution [© Mapterhorn](https://mapterhorn.com/attribution). @versatiles/style with `inlineSources` takes it from the TileJSON, and the manual examples above set it on the source, so MapLibre shows it automatically. The vector Hillshade tileset needs the [Mapzen Terrain Tiles attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) instead. The [tilesets overview](../basics/tilesets.md) lists the licence and attribution of each tileset.

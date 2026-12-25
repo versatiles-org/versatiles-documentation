@@ -9,6 +9,7 @@ We prepare and publish a number of ready-to-use tilesets. There are two ways to 
 | ---------------------------------------------- | ------ | ------------------------------ | -------- | -------- | ------------------- |
 | [OSM Shortbread](#osm-shortbread-vector-tiles) | vector | 0–14                           | 67 GB    | stable   | `osm-vector`        |
 | [Hillshade](#hillshade)                        | vector | 0–12                           | 113 GB   | alpha    | `hillshade-vector`  |
+| [Contour lines](#contour-lines)                | vector | 4–13                           | 26 GB    | alpha    | `contour-vector`    |
 | [Landcover](#landcover)                        | vector | 0–10                           | 4.4 GB   | beta     | `landcover-vector`  |
 | [Bathymetry](#bathymetry)                      | vector | 0–10                           | 0.7 GB   | alpha    | `bathymetry-vector` |
 | [Elevation](#elevation)                        | raster | 0–12                           | 356 GB   | beta     | `elevation-raster`  |
@@ -123,6 +124,92 @@ There is one layer called `hillshade-vectors` (still with the plural `s`: only t
 
 - [Mapzen Jörð Terrain Tiles](https://github.com/tilezen/joerd) ([Access via AWS](https://registry.opendata.aws/terrain-tiles/)) uses variously licensed sources with [attribution requirements](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
 - The VersaTiles Hillshade Vectors tileset is licensed [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) carrying forward these attribution requirements
+
+## Contour lines
+
+![Example of Contour lines](../assets/example-contours.png)
+
+Contour lines with their heights, as vector tiles for the whole planet. They are computed from the same [Mapterhorn](https://mapterhorn.com) elevation data as [Elevation](#elevation).
+
+- [Download `contour-vector.versatiles`](https://download.versatiles.org/contour-vector/contour-vector.versatiles) (26 GB, alpha)
+- [Repository](https://github.com/versatiles-org/elevation)
+- [How to add contour lines to a map, and how to make your own](../guides/hillshade_and_terrain.md#contour-lines)
+
+### Style
+
+There is one layer called `contours` with two numeric properties:
+
+- `ele`: the height of the line in metres
+- `level`: `1` for major lines, `0` for the minor ones between them
+
+The names follow the [feature tileset specification](../compendium/specification_feature_tilesets.md). The heights at which lines are drawn depend on the zoom level:
+
+| Zoom  | A line every | Major line every |
+| ----- | ------------ | ---------------- |
+| 4–8   | 1000 m       | 1000 m           |
+| 9     | 500 m        | 1000 m           |
+| 10–11 | 200 m        | 1000 m           |
+| 12    | 100 m        | 500 m            |
+| 13    | 50 m         | 250 m            |
+
+Above zoom level 13, MapLibre enlarges the tiles of zoom level 13. There is no line at 0 m, because it would follow every dike near sea level rather than the coast.
+
+#### Example
+
+```js
+{
+  // ...
+  "sources": {
+    "versatiles-contours": {
+      "type": "vector",
+      "tiles": ["https://tiles.versatiles.org/tiles/contour-vector/{z}/{x}/{y}"],
+      "minzoom": 4,
+      "maxzoom": 13,
+      "attribution": "<a href=\"https://mapterhorn.com/attribution\">© Mapterhorn</a>"
+    }
+  },
+  "layers": [
+    {
+      "id": "contour-lines",
+      "type": "line",
+      "source": "versatiles-contours",
+      "source-layer": "contours",
+      "paint": {
+        "line-color": "#7a4b20",
+        "line-opacity": ["case", [">=", ["get", "level"], 1], 0.6, 0.35],
+        "line-width": ["case", [">=", ["get", "level"], 1], 1.1, 0.6]
+      }
+    },
+    {
+      "id": "contour-labels",
+      "type": "symbol",
+      "source": "versatiles-contours",
+      "source-layer": "contours",
+      "filter": [">=", ["get", "level"], 1],
+      "layout": {
+        "symbol-placement": "line",
+        "symbol-spacing": ["step", ["zoom"], 100, 13, 250],
+        "text-field": ["concat", ["to-string", ["get", "ele"]], " m"],
+        "text-font": ["noto_sans_regular"],
+        "text-max-angle": 70,
+        "text-padding": 20,
+        "text-pitch-alignment": "viewport",
+        "text-size": 11
+      },
+      "paint": {
+        "text-color": "#7a4b20",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.5
+      }
+    }
+  ]
+}
+```
+
+### Licence & Attribution
+
+- Attribution: [© Mapterhorn](https://mapterhorn.com/attribution)
+- See the [repository](https://github.com/versatiles-org/elevation) for how the tileset is made.
 
 ## Landcover
 
