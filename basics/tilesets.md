@@ -63,10 +63,15 @@ A set of general purpose vector tiles for simulating a shaded relief. Based on [
 
 ### Style
 
-There is one layer called `hillshade-vectors` (still with the plural `s`: only the tileset was renamed) with a property `shade`:
+There is one layer called `hillshade` with a property `shade`:
 
 - `light` Light Shades
 - `dark` Dark Shades
+
+The names follow the [feature tileset specification](../compendium/specification_feature_tilesets.md).
+
+> [!WARNING]
+> The layer was called `hillshade-vectors` until December 2026. Styles that still use `"source-layer": "hillshade-vectors"` show no hillshade and must be changed to `"source-layer": "hillshade"`. Containers downloaded before the change keep the old name.
 
 #### Example
 
@@ -86,14 +91,14 @@ There is one layer called `hillshade-vectors` (still with the plural `s`: only t
       "bounds": [ -180, -85.0511287798066, 180, 85.0511287798066 ],
       "minzoom": 0,
       "maxzoom": 12,
-      "vector_layers":[{ "id": "hillshade-vectors", "fields": { "shade": "String" }, "minzoom": 0 ,"maxzoom": 12 }]
+      "vector_layers":[{ "id": "hillshade", "fields": { "shade": "String" }, "minzoom": 0 ,"maxzoom": 12 }]
     }
   },
   "layers": [
     {
       "id": "hillshade-light",
       "type": "fill",
-      "source-layer": "hillshade-vectors",
+      "source-layer": "hillshade",
       "source": "versatiles-hillshade",
       "filter": [ "all", ["==", "shade", "light"] ],
       "paint": {
@@ -106,7 +111,7 @@ There is one layer called `hillshade-vectors` (still with the plural `s`: only t
     {
       "id": "hillshade-dark",
       "type": "fill",
-      "source-layer": "hillshade-vectors",
+      "source-layer": "hillshade",
       "source": "versatiles-hillshade",
       "filter": [ "all", ["==", "shade", "dark"] ],
       "paint": {
