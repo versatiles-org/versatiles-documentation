@@ -22,7 +22,7 @@
     "lint": "eslint .",
     "lint:types": "vue-tsc --noEmit",
     "preview": "vitepress preview .",
-    "upgrade": "npm-check-updates -u --peer && npm i"
+    "upgrade": "vrt deps-upgrade"
   },
   "license": "Unlicense",
   "type": "commonjs",
@@ -33,6 +33,7 @@
     "@eslint/js": "^10.0.1",
     "@prettier/plugin-xml": "^3.4.2",
     "@types/node": "^26.6.12",
+    "@versatiles/release-tool": "^3.0.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
@@ -41,7 +42,6 @@
     "globals": "^17.15.1",
     "image-size": "^2.4.0",
     "markdown-it-task-lists": "^2.1.1",
-    "npm-check-updates": "^23.1.1",
     "prettier": "^3.10.3",
     "sharp": "^0.35.6",
     "tsx": "^4.23.16",
