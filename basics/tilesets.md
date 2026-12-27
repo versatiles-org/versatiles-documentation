@@ -9,6 +9,7 @@ We prepare and publish a number of ready-to-use tilesets. There are two ways to 
 | ---------------------------------------------- | ------ | ------------------------------ | -------- | -------- | ------------------- |
 | [OSM Shortbread](#osm-shortbread-vector-tiles) | vector | 0–14                           | 67 GB    | stable   | `osm-vector`        |
 | [Hillshade](#hillshade)                        | vector | 0–12                           | 113 GB   | alpha    | `hillshade-vector`  |
+| [Hillshade raster](#hillshade-raster)          | raster | 0–12                           | 288 GB   | alpha    | `hillshade-raster`  |
 | [Contour lines](#contour-lines)                | vector | 4–13                           | 26 GB    | alpha    | `contour-vector`    |
 | [Landcover](#landcover)                        | vector | 0–10                           | 4.4 GB   | beta     | `landcover-vector`  |
 | [Bathymetry](#bathymetry)                      | vector | 0–10                           | 0.7 GB   | alpha    | `bathymetry-vector` |
@@ -129,6 +130,53 @@ The names follow the [feature tileset specification](../compendium/specification
 
 - [Mapzen Jörð Terrain Tiles](https://github.com/tilezen/joerd) ([Access via AWS](https://registry.opendata.aws/terrain-tiles/)) uses variously licensed sources with [attribution requirements](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
 - The VersaTiles Hillshade Vectors tileset is licensed [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) carrying forward these attribution requirements
+
+## Hillshade raster
+
+A shaded relief as semi-transparent images, computed in advance for the whole planet from the same [Mapterhorn](https://mapterhorn.com) elevation data as [Elevation](#elevation). Shadows are black and highlights are white, with their strength in the alpha channel, so it can be laid over any basemap.
+
+- [Download `hillshade-raster.versatiles`](https://download.versatiles.org/hillshade-raster/hillshade-raster.versatiles) (288 GB, alpha)
+- [Repository](https://github.com/versatiles-org/elevation)
+
+> [!TIP]
+> Use this tileset for a fixed relief overlay: it is an ordinary `raster` layer, so the browser doesn't have to compute anything. If you want to choose the light direction and colours in the style, or need 3D terrain, use [Elevation](#elevation) instead.
+
+### Format
+
+512 × 512 pixel AVIF tiles with transparency, zoom levels 0 to 12.
+
+### Style
+
+Insert the layer below roads and labels, and set its strength with `raster-opacity`:
+
+```js
+{
+  // ...
+  "sources": {
+    "versatiles-hillshade-raster": {
+      "type": "raster",
+      "tiles": ["https://tiles.versatiles.org/tiles/hillshade-raster/{z}/{x}/{y}"],
+      "tileSize": 512,
+      "minzoom": 0,
+      "maxzoom": 12,
+      "attribution": "<a href=\"https://versatiles.org/sources/\">VersaTiles sources</a>"
+    }
+  },
+  "layers": [
+    {
+      "id": "hillshade-raster",
+      "type": "raster",
+      "source": "versatiles-hillshade-raster",
+      "paint": { "raster-opacity": 0.5 }
+    }
+  ]
+}
+```
+
+### Licence & Attribution
+
+- Attribution: [VersaTiles sources](https://versatiles.org/sources/)
+- See the [repository](https://github.com/versatiles-org/elevation) for how the tileset is made.
 
 ## Contour lines
 

@@ -1,15 +1,16 @@
 # How to add hillshading, 3D terrain and contour lines
 
-Relief makes a map much easier to read: hillshading shades the slopes, so mountains and valleys stand out, 3D terrain lifts the map surface so it can be viewed at an angle, and contour lines show the actual heights. VersaTiles offers two tilesets for hillshading and terrain:
+Relief makes a map much easier to read: hillshading shades the slopes, so mountains and valleys stand out, 3D terrain lifts the map surface so it can be viewed at an angle, and contour lines show the actual heights. VersaTiles offers three tilesets for hillshading and terrain:
 
-| Tileset                                      | Type                             | Hillshading                                                   | 3D terrain | Hosted as          |
-| -------------------------------------------- | -------------------------------- | ------------------------------------------------------------- | ---------- | ------------------ |
-| [Elevation](../basics/tilesets.md#elevation) | raster (`raster-dem`, Terrarium) | computed by MapLibre in the browser, light and colours freely | yes        | `elevation-raster` |
-| [Hillshade](../basics/tilesets.md#hillshade) | vector polygons                  | computed in advance, drawn as ordinary fill layers            | no         | `hillshade-vector` |
+| Tileset                                                    | Type                             | Hillshading                                                   | 3D terrain | Hosted as          |
+| ---------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------- | ---------- | ------------------ |
+| [Elevation](../basics/tilesets.md#elevation)               | raster (`raster-dem`, Terrarium) | computed by MapLibre in the browser, light and colours freely | yes        | `elevation-raster` |
+| [Hillshade](../basics/tilesets.md#hillshade)               | vector polygons                  | computed in advance, drawn as ordinary fill layers            | no         | `hillshade-vector` |
+| [Hillshade raster](../basics/tilesets.md#hillshade-raster) | semi-transparent images          | computed in advance, drawn as an ordinary raster layer        | no         | `hillshade-raster` |
 
-For most maps, use **Elevation**: one source gives you both hillshading and 3D terrain. The vector [Hillshade](#vector-hillshading) tileset is the alternative for renderers that cannot handle `raster-dem` sources.
+For most maps, use **Elevation**: one source gives you both hillshading and 3D terrain. The vector [Hillshade](#vector-hillshading) tileset is the alternative for renderers that cannot handle `raster-dem` sources. [Hillshade raster](../basics/tilesets.md#hillshade-raster) is a ready-made overlay for any map that can show raster tiles.
 
-[Contour lines](#contour-lines) are a third tileset, `contour-vector`, which you can combine with either of them.
+[Contour lines](#contour-lines) are a separate tileset, `contour-vector`, which you can combine with any of them.
 
 ## With @versatiles/style
 
@@ -236,4 +237,4 @@ If your page is served from the same server, leave out `urls.base`; otherwise se
 
 ## Attribution
 
-The elevation data and the contour lines require the attribution [© Mapterhorn](https://mapterhorn.com/attribution). @versatiles/style with `inlineSources` takes it from the TileJSON, and the manual examples above set it on the source, so MapLibre shows it automatically. The vector Hillshade tileset needs the [Mapzen Terrain Tiles attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) instead. The [tilesets overview](../basics/tilesets.md) lists the licence and attribution of each tileset.
+The elevation data and the contour lines require the attribution [© Mapterhorn](https://mapterhorn.com/attribution). @versatiles/style with `inlineSources` takes it from the TileJSON, and the manual examples above set it on the source, so MapLibre shows it automatically. The Hillshade raster tileset credits [VersaTiles sources](https://versatiles.org/sources/). The vector Hillshade tileset needs the [Mapzen Terrain Tiles attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) instead. The [tilesets overview](../basics/tilesets.md) lists the licence and attribution of each tileset.
