@@ -121,11 +121,11 @@ export default defineConfig({
 						text: 'Getting Started',
 						items: [
 							{
-								text: 'Use the Public Tile Server',
+								text: 'Try the Demo Server',
 								link: '/guides/use_tiles_versatiles_org',
 							},
 							{
-								text: 'Use the Public Geocoder',
+								text: 'Try the Demo Geocoder',
 								link: '/guides/use_geocode_versatiles_org',
 							},
 							{ text: 'Install VersaTiles', link: '/guides/install_versatiles' },
