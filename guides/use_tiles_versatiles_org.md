@@ -1,6 +1,6 @@
 # How to use tiles.versatiles.org
 
-We run [tiles.versatiles.org](https://tiles.versatiles.org) as a demo server for VersaTiles. It is free and open to everyone, but it comes without any guarantees — see [What to expect](#what-to-expect) below before you build on it.
+We run [tiles.versatiles.org](https://tiles.versatiles.org) as a demo server, to show what VersaTiles can do. You are welcome to use it in your own projects, but it comes without any guarantees — see [What to expect](#what-to-expect) below before you build on it.
 
 The [terms of use](https://versatiles.org/terms/) say what we ask in return. Above all: if your company uses tiles.versatiles.org instead of a commercial map service, our recommendation is to donate 20% of what you save.
 
@@ -37,7 +37,7 @@ Below is a minimal HTML example showing how to implement a map using MapLibre GL
 </html>
 ```
 
-For an address search on your map, use our public geocoder: see [How to use geocode.versatiles.org](use_geocode_versatiles_org.md).
+For an address search on your map, try our demo geocoder: see [How to use geocode.versatiles.org](use_geocode_versatiles_org.md).
 
 ## Attribution
 
@@ -59,7 +59,7 @@ To pin a specific version, download the frontend release of your choice from the
 
 ### High traffic
 
-The server is open to everyone, but it is paid for by donations. If a commercial product or service relies on it with a lot of traffic, we expect you to support VersaTiles with a donation — the [terms of use](https://versatiles.org/terms/) recommend 20% of what you save — or to [run your own server](#need-a-stable-map-server). Please don't put a CDN or proxy in front of tiles.versatiles.org.
+This is a demo server, paid for by donations. If a commercial product or service relies on it with a lot of traffic, we expect you to support VersaTiles with a donation — the [terms of use](https://versatiles.org/terms/) recommend 20% of what you save — or to [run your own server](#need-a-stable-map-server). Please don't put a CDN or proxy in front of tiles.versatiles.org.
 
 Everything under `/tiles/` (tiles, `tiles.json` and `index.json`) carries a `Cache-Control` header of six hours, so browsers keep tiles that long. This also means that updates to the tile data can take up to six hours to reach your users. All other files — styles, fonts, sprites and libraries — are marked `no-cache`: a browser may keep them, but asks the server each time whether they are still current, so updates reach your users with the next page load. The only exceptions are the copies of the libraries in folders named with their version, such as `/assets/lib/maplibre-gl@6.19.0/`, which the server's own pages load: they never change under that path and may be kept for a year. A folder disappears as soon as its library is updated, so always embed the unversioned paths shown above. A file that does not exist is answered with `404` and may be cached for five minutes; all other errors are marked `no-store`. The [Caching](../basics/caching.md) page explains the reasons behind these headers.
 

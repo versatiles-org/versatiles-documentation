@@ -1,6 +1,6 @@
 # How to use geocode.versatiles.org
 
-We run [geocode.versatiles.org](https://geocode.versatiles.org/status) as a free demo geocoder next to [tiles.versatiles.org](use_tiles_versatiles_org.md). It turns place names and addresses into coordinates, and coordinates back into addresses, for the whole planet and in many languages.
+We run [geocode.versatiles.org](https://geocode.versatiles.org/status) as a demo geocoder next to [tiles.versatiles.org](use_tiles_versatiles_org.md). It turns place names and addresses into coordinates, and coordinates back into addresses, for the whole planet and in many languages.
 
 It is a [Photon](https://github.com/komoot/photon) server, version 1.x, with the worldwide OpenStreetMap index. The address search in the VersaTiles frontend and in the [map editor](https://tiles.versatiles.org/editor/) uses it. It comes without guarantees: see [What to expect](#what-to-expect) before you build on it.
 

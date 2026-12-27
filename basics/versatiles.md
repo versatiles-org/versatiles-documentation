@@ -60,7 +60,7 @@ An infrastructure is perfect, when everyone loves and uses it. That's why we wan
 
 ## Get started
 
-- **Quickest start** — [use our public tile server](../guides/use_tiles_versatiles_org.md): no setup required.
+- **Quickest start** — [try our demo server](../guides/use_tiles_versatiles_org.md): no setup required.
 - **Run locally** — [download tiles](../guides/download_tiles.md) and run a server on [Linux](../guides/local_server_debian.md), [macOS](../guides/local_server_mac.md) or with [Docker](../guides/local_server_docker.md).
 - **Deploy publicly** — serve tiles under your own domain with [Docker + nginx](../guides/deploy_using_docker.md) or on [Google Cloud](../guides/deploy_in_google_cloud.md).
 - **Generate custom tiles** — [build your own tileset from OSM data](../guides/generate_tiles_from_osm.md).
