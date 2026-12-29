@@ -24,13 +24,17 @@ Based on best practices, the VersaTiles Frontend Specification defines a recomme
 │   │   │   └── 📄 versatiles-style.js
 │   │   └── 📂 .../
 │   ├── 📂 <a href="#folder-assetssprites">sprites/</a>
-│   │   ├── 📂 <a href="#folder-assetssprites">{sprite_id}/</a>
-│   │   │   ├── 📄 <a href="#folder-assetssprites">sprite.json</a>
-│   │   │   └── 📄 <a href="#folder-assetssprites">sprite.png</a>
+│   │   ├── 📄 <a href="#folder-assetssprites">{sprite_id}.json</a>
+│   │   ├── 📄 <a href="#folder-assetssprites">{sprite_id}.png</a>
+│   │   ├── 📄 <a href="#folder-assetssprites">{sprite_id}@2x.json</a>
+│   │   ├── 📄 <a href="#folder-assetssprites">{sprite_id}@2x.png</a>
 │   │   └── 📄 <a href="#file-assetsspritesindexjson">index.json</a>
 │   ├── 📂 <a href="#folder-assetsstyles">styles/</a>
-│   │   └── 📂 <a href="#folder-assetsstyles">{style_id}/</a>
-│   │       └── 📄 <a href="#folder-assetsstyles">style.json</a>
+│   │   ├── 📂 <a href="#folder-assetsstyles">{style_id}/</a>
+│   │   │   ├── 📄 <a href="#folder-assetsstyles">style.json</a>
+│   │   │   ├── 📄 <a href="#folder-assetsstyles">{language}.json</a>
+│   │   │   └── 📄 <a href="#folder-assetsstyles">{variant}.json</a>
+│   │   └── 📄 <a href="#file-assetsstylesindexjson">index.json</a>
 │   └── 📂 .../
 ├── 📂 <a href="#folder-tiles">tiles/</a>
 │   ├── 📂 <a href="#files-tilestileset_idzxyext">{tileset_id}/</a>
@@ -177,28 +181,76 @@ Based on this example, the following glyphs must be present:
 ### Folder: `/assets/sprites/`
 
 - All map sprites that are used by multiple map styles should be stored in the `/assets/sprites/` directory.
-- Each sprite should be in its own subdirectory: `/assets/sprites/{sprite_id}/`.
-- The metadata for each sprite is defined in JSON format according to the [sprite source specification](https://maplibre.org/maplibre-style-spec/sprite/#sprite-source-format) and should be served as `/assets/sprites/{sprite_id}/sprite.json`.
+- Each sprite consists of an image, served as `/assets/sprites/{sprite_id}.png`, and its metadata, served as `/assets/sprites/{sprite_id}.json`. The metadata is defined in JSON format according to the [sprite source specification](https://maplibre.org/maplibre-style-spec/sprite/#sprite-source-format).
+- For high-resolution displays, both files should also be available in double resolution, as `/assets/sprites/{sprite_id}@2x.png` and `/assets/sprites/{sprite_id}@2x.json`.
+- A map style refers to a sprite by its URL without the file extension, for example `/assets/sprites/base`. MapLibre adds `@2x` and the extension.
 - Sprite IDs (`{sprite_id}`) should be OS/UNIX/URL safe, using only lower case letters, numbers and underscores.
 - You should also provide a list of all available sprites in the [`/assets/sprites/index.json`](#file-assetsspritesindexjson) file.
 - See the [MapLibre Style Spec](https://maplibre.org/maplibre-style-spec/sprite/) for more detailed information on sprites.
+
+### File: `/assets/sprites/index.json`
+
+This file should contain a JSON array listing all available `{sprite_id}`s. These `{sprite_id}`s correspond to the file names within `/assets/sprites/`. This index file can be used by map design tools to get a list of all sprites.
+
+**Example:**
+
+```json
+["base", "extras", "icons"]
+```
 
 ### Folder: `/assets/styles/`
 
 - All prepared map styles should be stored in the `/assets/styles/` directory.
 - Each style should be in its own subdirectory: `/assets/styles/{style_id}/`.
 - The styles are defined in JSON format according to the [MapLibre style specification](https://maplibre.org/maplibre-style-spec/) and should be served as `/assets/styles/{style_id}/style.json`.
-- Additional variants of the style can also be saved in the folder, e.g. localised versions such as `de.json`, `en.json`, `nolabel.json` etc.
-- Style IDs (`{style_id}`) should be OS/UNIX/URL safe, using only lower case letters, numbers and underscores.
+- `style.json` is the complete map, with labels in local names. It must exist for every style.
+- The same style with labels in one language should be served as `/assets/styles/{style_id}/{language}.json`, for example `de.json`. `{language}` is the language code used in the map tiles, such as `de` or `zh-Hant`.
+- Other variants of the style can also be saved in the folder as `/assets/styles/{style_id}/{variant}.json`, for example `nolabel.json` for a map without labels.
+- Style IDs (`{style_id}`) should be OS/UNIX/URL safe, using only lower case letters, numbers, underscores and hyphens.
+- You should also provide a list of all available styles in the [`/assets/styles/index.json`](#file-assetsstylesindexjson) file.
 
-### File: `/assets/sprites/index.json`
+### File: `/assets/styles/index.json`
 
-This file should contain a JSON array listing all available `{sprite_id}`s. These `{sprite_id}`s correspond to the folder names within `/assets/sprites/`. This index file can be used by map design tools to get a list of all sprites.
+This file should contain a JSON array listing all available styles, with their languages and other variants. Apps can use it to offer a choice of styles and languages.
+
+The TypeScript definition for this JSON is as follows:
+
+```typescript
+type Styles = Style[];
+
+interface Style {
+  id: string; // /assets/styles/{id}/style.json
+  languages?: string[]; // /assets/styles/{id}/{language}.json
+  variants?: string[]; // /assets/styles/{id}/{variant}.json
+}
+```
+
+- `style.json` always exists, so it is not listed.
+- `variants` lists every variant that is not a language.
+- Every file named in the list must exist. Further styles and files may exist without being listed, for example old names that should keep working.
+- Clients must ignore properties they do not know, so that more can be added later.
 
 **Example:**
 
 ```json
-["base", "extras", "icons"]
+[
+  { "id": "colorful", "languages": ["de", "en"], "variants": ["nolabel"] },
+  { "id": "satellite", "languages": ["de", "en"], "variants": ["nolabel", "nooverlay"] }
+]
+```
+
+Based on this example, the following files must be present:
+
+```shell
+/assets/styles/colorful/style.json
+/assets/styles/colorful/de.json
+/assets/styles/colorful/en.json
+/assets/styles/colorful/nolabel.json
+/assets/styles/satellite/style.json
+/assets/styles/satellite/de.json
+/assets/styles/satellite/en.json
+/assets/styles/satellite/nolabel.json
+/assets/styles/satellite/nooverlay.json
 ```
 
 ## Folder: `/tiles/`
